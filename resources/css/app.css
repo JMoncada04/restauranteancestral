@@ -60,7 +60,7 @@ main { flex: 1; }
     .hero { margin-inline-end: max(-4rem, calc((100% - 100vw) / 2 + 1rem)); }
     .hero .table-setting { aspect-ratio: 1.32; }
 }
-.table-setting { width: 100%; aspect-ratio: 1.5; background: var(--color-lino) url('../images/anafre.jpg') center 50% / cover no-repeat; }
+.table-setting { width: 100%; aspect-ratio: 1.5; background: var(--color-lino) url('../images/home.jpg') center 50% / cover no-repeat; }
 .steps { border-top: 1px solid var(--color-borde); padding-block: clamp(1.8rem, 3.4vw, 3.3rem); }
 h2 { font: 500 clamp(1.6rem, 3vw, 2.4rem)/1.15 var(--font-display); letter-spacing: -.035em; }
 .steps ol { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 2rem; margin-top: 1.5rem; }

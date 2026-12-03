@@ -1,4 +1,5 @@
 import './bootstrap';
+// import.meta.glob('../images/anafre.jpg');
 
 const toggle = document.getElementById('menu-toggle');
 const nav = document.getElementById('menu-principal');
