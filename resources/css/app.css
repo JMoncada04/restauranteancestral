@@ -121,3 +121,46 @@ nav[role="navigation"] a:focus-visible { outline: 3px solid var(--color-informac
     from { opacity: .85; transform: translateY(4px); }
     to { opacity: 1; transform: translateY(0); }
 }
+
+/* ===== Menú, carrito y pedidos ===== */
+.sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap; border: 0; }
+.field select, .field textarea { min-height: 44px; width: 100%; border: 1px solid #82796d; border-radius: .3rem; padding: .55rem .75rem; background: white; }
+.badge { display: inline-flex; align-items: center; justify-content: center; min-width: 1.5rem; height: 1.5rem; margin-inline-start: .4rem; padding-inline: .4rem; border-radius: 999px; background: var(--color-terracota-700); color: white; font-size: .85rem; font-weight: 700; }
+.catalogo, .carrito { padding-block: clamp(1.5rem, 3vw, 2.5rem); }
+.catalogo-intro { margin-bottom: 1.5rem; }
+.catalogo-intro h1 { font: 500 clamp(2.2rem, 4.5vw, 3.4rem)/1.05 var(--font-display); letter-spacing: -.04em; color: var(--color-terracota-700); }
+.catalogo-intro p { margin-top: .6rem; font-size: 1.05rem; }
+.filtros { display: grid; grid-template-columns: repeat(auto-fit, minmax(11rem, 1fr)); gap: 1rem; align-items: end; padding: 1.1rem; background: var(--color-lino); border: 1px solid var(--color-borde); border-radius: .4rem; }
+.filtros-acciones { display: flex; gap: .6rem; flex-wrap: wrap; }
+.resultados { margin-block: 1.1rem .8rem; font-weight: 600; }
+.platillos { display: grid; grid-template-columns: repeat(auto-fill, minmax(17rem, 1fr)); gap: 1.4rem; margin-bottom: 1.5rem; }
+.platillo { display: flex; flex-direction: column; background: white; border: 1px solid var(--color-borde); border-radius: .4rem; overflow: hidden; }
+.platillo-foto { aspect-ratio: 1.6; background: var(--color-lino) url('../images/anafre.jpg') center / cover no-repeat; }
+.platillo-foto[style] { background-size: cover; background-position: center; }
+.platillo-cuerpo { display: flex; flex-direction: column; flex: 1; gap: .5rem; padding: 1.1rem; }
+.platillo-cuerpo h2 { font-size: 1.35rem; }
+.platillo-categoria { font-size: .85rem; font-weight: 600; letter-spacing: .04em; text-transform: uppercase; color: var(--color-terracota-700); }
+.platillo-desc { flex: 1; }
+.platillo-precio { font: 600 1.3rem var(--font-display); }
+.platillo-form { display: flex; align-items: end; gap: .6rem; }
+.platillo-form .field { width: 5.5rem; }
+.tabla-scroll { overflow-x: auto; }
+.tabla { width: 100%; border-collapse: collapse; background: white; border: 1px solid var(--color-borde); }
+.tabla th, .tabla td { padding: .8rem 1rem; text-align: start; vertical-align: middle; border-bottom: 1px solid var(--color-borde); }
+.tabla thead th { background: var(--color-lino); font-weight: 650; }
+.tabla tfoot th, .tabla tfoot td { font-size: 1.15rem; }
+.tabla a { color: var(--color-terracota-700); text-decoration: underline; }
+.linea-form { display: grid; grid-template-columns: 6rem minmax(10rem, 1fr) auto; gap: .6rem; align-items: end; }
+.carrito-acciones { display: flex; flex-wrap: wrap; gap: .75rem; margin-block: 1.25rem; }
+.envio { max-width: 34rem; }
+.envio form { display: grid; gap: 1rem; margin-top: 1rem; }
+.envio > :not(h2) { margin-top: .75rem; }
+.estado { display: inline-block; padding: .15rem .6rem; border: 1px solid currentColor; border-radius: 999px; font-size: .9rem; font-weight: 650; }
+.estado-pendiente { color: var(--color-advertencia); }
+.estado-aprobada { color: var(--color-exito); }
+.estado-rechazada { color: var(--color-error); }
+.estado-cancelada { color: var(--color-carbon); }
+@media (max-width: 47.99rem) {
+    .linea-form { grid-template-columns: 1fr; }
+    .platillos { grid-template-columns: 1fr; }
+}

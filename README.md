@@ -27,6 +27,17 @@ La instalación y el inicio funcionan sin importar tablas. El equipo gestiona el
 2. Cuando el responsable entregue `database/sql/portal_clientes.sql`, revisa sus operaciones y la base de destino. Si falta, deja pendiente la importación.
 3. Con autorización para aplicar el cambio y el respaldo listo, selecciona **gastrocontrol_db → Importar**, elige el archivo SQL revisado y ejecuta la importación una sola vez. Verifica el resultado antes de reintentar una operación parcial.
 
+## Menú, carrito y pedidos del cliente
+
+El cliente ve el menú en `/menu` (búsqueda, categoría, precio máximo y orden), agrega platillos a su pedido en `/carrito` y, con sesión iniciada, indica su mesa y lo envía. La solicitud queda en `solicitudes_pedido` con estado `pendiente` y el personal la aprueba o rechaza desde GastroControl (ver `gastrocontrol-modulo/`). El cliente sigue el estado en `/pedidos`.
+
+1. Importa `database/sql/catalogo_solicitudes.sql` (con respaldo previo). Opcional en pruebas: `database/sql/menu_ejemplo.sql`.
+2. Para mostrar fotos de platillos ejecuta `php artisan storage:link` y guarda la ruta relativa en `platillos.imagen`.
+3. Ejecuta `npm run build` para compilar los estilos nuevos.
+4. Ajusta el número de mesas con `PORTAL_MESAS` en `.env` (30 por defecto).
+
+El precio y el nombre de cada platillo se leen siempre de la base de datos al enviar el pedido; el navegador nunca decide importes.
+
 ## Desarrollo y pruebas
 
 Abre dos terminales en el proyecto. Ejecuta `npm run dev` en la primera y `php artisan serve` en la segunda. Abre http://127.0.0.1:8000. Para trabajar con los recursos compilados, ejecuta `npm run build`.
