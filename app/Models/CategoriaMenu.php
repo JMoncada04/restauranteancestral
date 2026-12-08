@@ -7,12 +7,16 @@ use Illuminate\Database\Eloquent\Relations\HasMany;
 
 class CategoriaMenu extends Model
 {
-    protected $table = 'categorias_menu';
+    protected $table = 'categorias';
     protected $primaryKey = 'id_categoria';
     public $timestamps = false;
 
     public function platillos(): HasMany
     {
-        return $this->hasMany(Platillo::class, 'id_categoria', 'id_categoria');
+        return $this->hasMany(
+            Platillo::class,
+            'id_categoria',
+            'id_categoria'
+        );
     }
 }

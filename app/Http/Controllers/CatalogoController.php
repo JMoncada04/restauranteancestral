@@ -23,10 +23,12 @@ class CatalogoController extends Controller
         if (! empty($filtros['categoria'])) {
             $consulta->where('id_categoria', $filtros['categoria']);
         }
+
         if (! empty($filtros['q'])) {
             $texto = '%'.addcslashes($filtros['q'], '%_\\').'%';
             $consulta->where(fn ($q) => $q->where('nombre', 'like', $texto)->orWhere('descripcion', 'like', $texto));
         }
+
         if (isset($filtros['max_precio']) && $filtros['max_precio'] !== '') {
             $consulta->where('precio', '<=', $filtros['max_precio']);
         }
@@ -39,7 +41,7 @@ class CatalogoController extends Controller
 
         return view('catalogo.index', [
             'platillos' => $consulta->paginate(config('portal.platillos_por_pagina'))->withQueryString(),
-            'categorias' => CategoriaMenu::where('activa', 1)->orderBy('orden')->orderBy('nombre')->get(),
+            'categorias' => CategoriaMenu::orderBy('nombre')->get(),
             'filtros' => $filtros,
         ]);
     }
